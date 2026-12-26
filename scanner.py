@@ -25,6 +25,58 @@ MAX_BYTES = 1_500_000
 NOTE = " (If your site is on Wix, Squarespace, GitHub Pages or a similar builder, you may not be able to change this yourself. Ask your host or builder.)"
 
 
+HEADERS = {
+    "hsts": ("Strict-Transport-Security", "max-age=31536000"),
+    "csp": ("Content-Security-Policy-Report-Only", "default-src 'self'"),
+    "xfo": ("X-Frame-Options", "SAMEORIGIN"),
+    "xcto": ("X-Content-Type-Options", "nosniff"),
+    "refpol": ("Referrer-Policy", "strict-origin-when-cross-origin"),
+}
+
+
+def _header_guide(fid):
+    name, val = HEADERS[fid]
+    extra = ""
+    if fid == "csp":
+        extra = ("\nThis is the safe 'report-only' version: it watches and reports but cannot break your site. "
+                 "Tightening it later takes a developer.")
+    if fid == "hsts":
+        extra = "\nIn Cloudflare you can also turn this on at SSL/TLS > Edge Certificates > HSTS."
+    return (f"Add this header to your site:  {name}: {val}{extra}\n"
+            "How, depending on where your site lives:\n"
+            "- Normal web hosting with cPanel (Apache): open the file named .htaccess and add the line:  "
+            f"Header always set {name} \"{val}\"\n"
+            "- GitHub Pages or any host that will not let you add headers: put a free Cloudflare account in front of "
+            "your site (Cloudflare.com > Add a site > change the nameservers at your domain company), then go to "
+            f"Rules > Transform Rules > Modify Response Header > Set static, and add {name} with the value {val}.\n"
+            "- Wix, Squarespace, Shopify: these platforms do not allow it. You can safely skip this item.")
+
+
+def better_fix(f, apex):
+    fid = f["id"]
+    if fid in HEADERS:
+        return _header_guide(fid)
+    if fid == "dmarc":
+        return ("This takes about 5 minutes.\n"
+                "1. Log in to the company that manages your domain's DNS (usually where you bought the domain: "
+                "Namecheap, GoDaddy, Cloudflare...).\n"
+                "2. Open the DNS settings (Namecheap calls it 'Advanced DNS').\n"
+                "3. Add a new TXT record with Host/Name:  _dmarc   (some companies want the full name _dmarc." + apex + ")\n"
+                "   and Value:  v=DMARC1; p=none\n"
+                "4. Save. It can take from a few minutes up to an hour to show. Then scan again.\n"
+                "Later you can add  rua=mailto:you@" + apex + "  to get reports, and move p=none to p=quarantine once you are sure your real emails pass.")
+    if fid == "spf":
+        return ("This only matters if you send email from your domain. It takes about 5 minutes.\n"
+                "1. Find out who sends your email (Google Workspace, Microsoft 365, Namecheap Private Email, your host...).\n"
+                "2. In your domain's DNS settings add ONE TXT record with Host/Name:  @  and the value your email provider gives. Common ones:\n"
+                "   Google Workspace:  v=spf1 include:_spf.google.com ~all\n"
+                "   Microsoft 365:  v=spf1 include:spf.protection.outlook.com ~all\n"
+                "   Namecheap Private Email:  v=spf1 include:spf.privateemail.com ~all\n"
+                "3. If you use more than one sender, they go in the SAME record, not in two records. Check your provider's help page to be sure.\n"
+                "4. Save, wait up to an hour, and scan again.")
+    return f["fix"]
+
+
 class ScanError(Exception):
     pass
 
@@ -264,7 +316,8 @@ def run_scan(raw):
                 "Add a TXT record at _dmarc.yourdomain.com starting with v=DMARC1; p=none; then tighten it later.")
 
     for f in findings:
-        if f["id"] in ("hsts", "csp", "xfo", "xcto", "refpol", "server_ver", "powered"):
+        f["fix"] = better_fix(f, apex)
+        if f["id"] in ("server_ver", "powered"):
             f["fix"] += NOTE
 
     order = {"high": 0, "med": 1, "low": 2}
