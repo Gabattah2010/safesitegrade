@@ -100,7 +100,7 @@ function render(d){
     else{html+='<div class="small">Paid reports are not switched on yet. Please check back soon.</div>';}
     html+='</div>';
   }
-  if(d.paid&&d.total>0){html+='<div class="card cta" style="margin-top:12px"><div style="font-weight:700">Prefer not to do this yourself?</div><div class="small" style="margin-top:6px">I can do the fixes for you. Email <b>oforiattah2010@gmail.com</b> with your website address and I will reply with a price before any work starts. I never need your password: you invite me as a user in your hosting or domain account, and you can remove me when the work is done.</div></div>';}
+  if(d.paid&&d.total>0){html+='<div class="card cta" style="margin-top:12px"><div style="font-weight:700">Prefer not to do this yourself?</div><div class="small" style="margin-top:6px">I can do the fixes for you, starting at <b>$99</b> (email and DNS fixes). Email <b>oforiattah2010@gmail.com</b> with your website address and I will reply with the exact price before any work starts. I never need your password: you invite me as a user in your hosting or domain account, and you can remove me when the work is done.</div></div>';}
   if(d.pay_monthly){html+='<div class="card cta" style="margin-top:12px"><div style="font-weight:700">Want us to re-check every month?</div><a class="btn alt" href="'+esc(d.pay_monthly)+'">Monthly re-check</a></div>';}
   html+='<p style="margin-top:20px"><a href="/" class="small">Check another website</a></p>';
   $('#result').innerHTML=html;$('#result').classList.remove('hide');window.scrollTo(0,0);
@@ -121,6 +121,7 @@ $('#f').addEventListener('submit',async e=>{
 const m=location.pathname.match(/^\/report\/([\w-]+)$/);
 if(m){fetch('/api/report/'+m[1]).then(r=>r.ok?r.json():Promise.reject()).then(render).catch(()=>{history.replaceState(null,'','/')});}
 </script>
+<div class="card" id="fixit" style="margin-top:22px;text-align:center"><div style="font-size:20px;font-weight:700">Want us to fix it for you?</div><div style="margin-top:6px">Not a tech person? I will do the fixes for you, starting at <b>$99</b> (email and DNS fixes). The exact price is sent to you before any work starts.</div><div class="small" style="margin-top:8px">How it works: run the free checkup, then email <b>oforiattah2010@gmail.com</b> with your website address. I never need your password. You invite me as a user in your hosting or domain account and remove me when the work is done.</div></div>
 <p class="small" style="margin-top:28px;text-align:center"><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/refunds">Refunds</a> &middot; <a href="mailto:oforiattah2010@gmail.com">Contact</a></p>
 </body>
 </html>
