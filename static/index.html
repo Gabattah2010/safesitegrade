@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Website Health + Security Checkup</title>
+<meta name="description" content="Type in your website address and get a free score for security and Google-readiness, with the top problems in plain words.">
+<style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#e3e7ee;--bg:#f6f8fb;--brand:#0f6b5c;--brand2:#0b4f44;--high:#c0392b;--med:#d68910;--low:#2e86c1}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#fff;padding:14px 0}
+header b{letter-spacing:.3px}
+.hero{padding:44px 0 26px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:0 0 12px}
+.sub{color:var(--muted);font-size:18px;margin:0 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
+form{display:grid;gap:10px}
+input[type=text],input[type=email]{width:100%;padding:14px;font-size:17px;border:1px solid #c7cedb;border-radius:10px}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:14px 18px;font-size:17px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
+button:hover,.btn:hover{background:var(--brand2)}
+button:disabled{opacity:.6;cursor:wait}
+.btn.alt{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.small{font-size:13px;color:var(--muted)}
+.err{color:var(--high);font-weight:600;margin:8px 0 0}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.grade{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff}
+.g-A,.g-B{background:#1e8449}.g-C{background:#d68910}.g-D,.g-F{background:#c0392b}
+.finding{border-top:1px solid var(--line);padding:14px 0}
+.finding:first-child{border-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px;margin-right:6px;text-transform:uppercase}
+.t-high{background:var(--high)}.t-med{background:var(--med)}.t-low{background:var(--low)}
+.area{color:var(--muted);font-size:13px}
+.fix{background:#f1f7f5;border-left:3px solid var(--brand);padding:8px 12px;border-radius:6px;margin-top:8px}
+.locked{filter:blur(4px);user-select:none}
+.lockrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.cta{margin-top:16px;display:grid;gap:10px}
+.how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:26px 0}
+.how div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:13px}
+.hide{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b id="brand">SafeSiteGrade</b></div></header>
+<main class="wrap">
+  <section class="hero" id="hero">
+    <h1>Is your website safe and easy for Google to read?</h1>
+    <p class="sub">Type in your website address. In about a minute you get a free score and your top problems, in plain words.</p>
+    <div class="card">
+      <form id="f">
+        <input type="text" id="url" placeholder="yourwebsite.com" autocomplete="off" inputmode="url" required>
+        <input type="email" id="email" placeholder="Email (optional)">
+        <button id="go" type="submit">Check my website free</button>
+        <div class="small">We only look at what any visitor can see. We never log in to your site or change anything.</div>
+        <div id="err" class="err hide"></div>
+      </form>
+    </div>
+    <div class="how">
+      <div><b>1. Scan</b><br>Free. No sign-up needed.</div>
+      <div><b>2. See your score</b><br>Top 3 problems explained in plain words.</div>
+      <div><b>3. Fix them</b><br>Unlock the full list with step-by-step fixes.</div>
+    </div>
+  </section>
+
+  <section id="result" class="hide"></section>
+
+  <footer>
+    <p><b>Please note:</b> this checkup looks at your website from the outside, like a visitor. It gives guidance and is not a guarantee that your website is secure or will rank well. It is not a security audit.</p>
+    <p>From the author of <a id="booklink" href="#" target="_blank" rel="noopener">Before the Enemy Strikes</a>.</p>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let CFG={};
+fetch('/api/config').then(r=>r.json()).then(c=>{CFG=c;$('#brand').textContent=c.brand;$('#booklink').href=c.book;document.title=c.brand+' - Free Website Health + Security Checkup';});
+
+function render(d){
+  try{localStorage.setItem('lastReport',d.id)}catch(e){}
+  history.replaceState(null,'','/report/'+d.id);
+  $('#hero').classList.add('hide');
+  const sevTxt={high:'High',med:'Medium',low:'Low'};
+  let html='<div class="card"><div class="score"><div class="grade g-'+esc(d.grade)+'">'+esc(d.grade)+'</div><div><div style="font-size:22px;font-weight:700">'+esc(d.host)+'</div><div>Score: <b>'+d.score+'/100</b> &middot; '+d.total+' thing'+(d.total==1?'':'s')+' to look at</div><div class="small">Scanned '+esc(d.scanned_at)+'</div></div></div></div>';
+  html+='<h2 style="margin:24px 0 8px">'+(d.paid?'Your full report':'Your top problems')+'</h2><div class="card">';
+  if(d.total===0){html+='<p>We did not find any of the common problems we check for. That is a good sign, but it is not a guarantee of safety.</p>';}
+  d.findings.forEach(f=>{
+    if(f.locked){html+='<div class="lockrow"><span class="tag t-'+f.severity+'">'+sevTxt[f.severity]+'</span><span class="locked">A hidden problem in your '+esc(f.area.toLowerCase())+' settings</span></div>';}
+    else{html+='<div class="finding"><span class="tag t-'+f.severity+'">'+sevTxt[f.severity]+'</span><b>'+esc(f.title)+'</b> <span class="area">'+esc(f.area)+'</span><div>'+esc(f.why)+'</div><div class="fix"><b>How to fix:</b> '+esc(f.fix)+'</div></div>';}
+  });
+  html+='</div>';
+  const hidden=d.findings.filter(f=>f.locked).length;
+  if(!d.paid&&hidden>0){
+    html+='<div class="card cta"><div style="font-size:19px;font-weight:700">'+hidden+' more problem'+(hidden==1?'':'s')+' found</div><div>Unlock the full list with a plain-words explanation and a step-by-step fix for each one.</div>';
+    if(d.pay_full){html+='<a class="btn" href="'+esc(d.pay_full)+'">Unlock my full report</a>';}
+    else{html+='<div class="small">Paid reports are not switched on yet. Please check back soon.</div>';}
+    html+='</div>';
+  }
+  if(d.pay_monthly){html+='<div class="card cta" style="margin-top:12px"><div style="font-weight:700">Want us to re-check every month?</div><a class="btn alt" href="'+esc(d.pay_monthly)+'">Monthly re-check</a></div>';}
+  html+='<p style="margin-top:20px"><a href="/" class="small">Check another website</a></p>';
+  $('#result').innerHTML=html;$('#result').classList.remove('hide');window.scrollTo(0,0);
+}
+
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();$('#err').classList.add('hide');
+  const b=$('#go');b.disabled=true;b.innerHTML='<span class="spin"></span>Checking...';
+  try{
+    const r=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('#url').value,email:$('#email').value})});
+    const d=await r.json();
+    if(!r.ok){throw new Error(d.error||'Something went wrong')}
+    render(d);
+  }catch(x){$('#err').textContent=x.message;$('#err').classList.remove('hide');}
+  b.disabled=false;b.textContent='Check my website free';
+});
+
+const m=location.pathname.match(/^\/report\/([\w-]+)$/);
+if(m){fetch('/api/report/'+m[1]).then(r=>r.ok?r.json():Promise.reject()).then(render).catch(()=>{history.replaceState(null,'','/')});}
+</script>
+</body>
+</html>
