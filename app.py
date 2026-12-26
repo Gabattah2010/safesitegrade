@@ -74,6 +74,25 @@ def paid_page():
     return send_from_directory("static", "paid.html")
 
 
+@app.get("/google1062df20b4d71ab2.html")
+def google_verification():
+    return "google-site-verification: google1062df20b4d71ab2.html", 200, {"Content-Type": "text/html"}
+
+
+@app.get("/robots.txt")
+def robots_txt():
+    body = "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /owner\nSitemap: https://safesitegrade.com/sitemap.xml\n"
+    return body, 200, {"Content-Type": "text/plain"}
+
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    urls = ["/", "/privacy", "/terms", "/refunds"]
+    items = "".join(f"<url><loc>https://safesitegrade.com{u}</loc></url>" for u in urls)
+    xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + items + "</urlset>"
+    return xml, 200, {"Content-Type": "application/xml"}
+
+
 @app.get("/privacy")
 def privacy_page():
     return send_from_directory("static", "privacy.html")
