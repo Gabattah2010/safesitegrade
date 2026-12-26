@@ -130,12 +130,43 @@ def api_scan():
     return jsonify(_view(row))
 
 
+LAST_CHECK = {}  # scan id -> last time we asked Stripe (keeps Stripe calls rare)
+
+
+def _check_stripe_paid(sid):
+    """Backup for the webhook: ask Stripe if this scan was paid. Never raises."""
+    key = os.environ.get("STRIPE_SECRET_KEY", "")
+    now = time.time()
+    if not key or now - LAST_CHECK.get(sid, 0) < 15:
+        return False
+    if len(LAST_CHECK) > 5000:
+        LAST_CHECK.clear()
+    LAST_CHECK[sid] = now
+    try:
+        import stripe
+        stripe.api_key = key
+        for s in stripe.checkout.Session.list(limit=50).auto_paging_iter():
+            if s.get("client_reference_id") == sid and s.get("payment_status") in ("paid", "no_payment_required"):
+                with db() as c:
+                    c.execute("UPDATE scans SET paid=1 WHERE id=?", (sid,))
+                return True
+            created = s.get("created") or 0
+            if created and now - created > 7 * 86400:
+                break
+    except Exception:
+        pass
+    return False
+
+
 @app.get("/api/report/<sid>")
 def api_report(sid):
     with db() as c:
         row = c.execute("SELECT * FROM scans WHERE id=?", (sid,)).fetchone()
     if not row:
         abort(404)
+    if not row["paid"] and _check_stripe_paid(sid):
+        with db() as c:
+            row = c.execute("SELECT * FROM scans WHERE id=?", (sid,)).fetchone()
     return jsonify(_view(row))
 
 
