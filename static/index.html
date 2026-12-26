@@ -109,7 +109,7 @@ $('#f').addEventListener('submit',async e=>{
   e.preventDefault();$('#err').classList.add('hide');
   const b=$('#go');b.disabled=true;b.innerHTML='<span class="spin"></span>Checking...';
   try{
-    const r=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('#url').value,email:$('#email').value})});
+    const r=await fetch('/api/scan',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},(function(){try{var k=localStorage.getItem('adminKey');return k?{'X-Admin-Key':k}:{}}catch(e){return {}}})()),body:JSON.stringify({url:$('#url').value,email:$('#email').value})});
     const d=await r.json();
     if(!r.ok){throw new Error(d.error||'Something went wrong')}
     render(d);

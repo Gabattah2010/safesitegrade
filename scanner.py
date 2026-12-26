@@ -22,6 +22,9 @@ TIMEOUT = 10
 MAX_BYTES = 1_500_000
 
 
+NOTE = " (If your site is on Wix, Squarespace, GitHub Pages or a similar builder, you may not be able to change this yourself. Ask your host or builder.)"
+
+
 class ScanError(Exception):
     pass
 
@@ -140,7 +143,7 @@ def run_scan(raw):
 
     h = {k.lower(): v for k, v in r.headers.items()}
     if is_https and "strict-transport-security" not in h:
-        add("hsts", "Security", "med", "Missing HSTS setting",
+        add("hsts", "Security", "low", "Missing HSTS setting",
             "Tells browsers to always use the secure version. Without it, downgrade tricks are easier.",
             "Add the header Strict-Transport-Security: max-age=31536000 (ask your host or developer).")
     if "content-security-policy" not in h:
@@ -259,6 +262,10 @@ def run_scan(raw):
             add("dmarc", "Email", "med", "No DMARC record for your email",
                 "DMARC tells inbox providers what to do with fake emails pretending to be you.",
                 "Add a TXT record at _dmarc.yourdomain.com starting with v=DMARC1; p=none; then tighten it later.")
+
+    for f in findings:
+        if f["id"] in ("hsts", "csp", "xfo", "xcto", "refpol", "server_ver", "powered"):
+            f["fix"] += NOTE
 
     order = {"high": 0, "med": 1, "low": 2}
     findings.sort(key=lambda f: order[f["severity"]])

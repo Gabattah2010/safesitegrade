@@ -7,7 +7,9 @@ Environment variables (set in Render -> Environment, never in chat):
   BRAND_NAME         shown on the page (default: SafeSiteGrade)
   BOOK_URL           link to the book (default: the Amazon page)
   DB_PATH            sqlite file (default: sitecheck.db)
+  ADMIN_KEY          owner passphrase. Scans run with it show the FULL report (for you only).
 """
+import hmac
 import json
 import os
 import secrets
@@ -62,6 +64,11 @@ def report_page(sid):
     return send_from_directory("static", "index.html")
 
 
+@app.get("/owner")
+def owner_page():
+    return send_from_directory("static", "owner.html")
+
+
 @app.get("/paid")
 def paid_page():
     return send_from_directory("static", "paid.html")
@@ -97,10 +104,14 @@ def _view(row):
 def api_scan():
     ip = (request.headers.get("X-Forwarded-For", request.remote_addr) or "").split(",")[0].strip()
     now = time.time()
-    RATE[ip] = [t for t in RATE[ip] if now - t < 3600]
-    if len(RATE[ip]) >= RATE_LIMIT:
-        return jsonify(error="You have used a lot of scans this hour. Please try again later."), 429
-    RATE[ip].append(now)
+    admin_key = os.environ.get("ADMIN_KEY", "")
+    sent = request.headers.get("X-Admin-Key", "")
+    is_admin = bool(admin_key) and hmac.compare_digest(sent.encode(), admin_key.encode())
+    if not is_admin:
+        RATE[ip] = [t for t in RATE[ip] if now - t < 3600]
+        if len(RATE[ip]) >= RATE_LIMIT:
+            return jsonify(error="You have used a lot of scans this hour. Please try again later."), 429
+        RATE[ip].append(now)
     data = request.get_json(silent=True) or {}
     email = (data.get("email") or "").strip()[:200]
     if email and ("@" not in email or "." not in email.split("@")[-1]):
@@ -113,8 +124,8 @@ def api_scan():
         return jsonify(error="Something went wrong scanning that site. Please try again."), 500
     sid = secrets.token_urlsafe(9)
     with db() as c:
-        c.execute("INSERT INTO scans(id,host,result,email,created) VALUES(?,?,?,?,?)",
-                  (sid, res["host"], json.dumps(res), email, now))
+        c.execute("INSERT INTO scans(id,host,result,email,paid,created) VALUES(?,?,?,?,?,?)",
+                  (sid, res["host"], json.dumps(res), email, 1 if is_admin else 0, now))
         row = c.execute("SELECT * FROM scans WHERE id=?", (sid,)).fetchone()
     return jsonify(_view(row))
 
