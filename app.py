@@ -74,6 +74,21 @@ def paid_page():
     return send_from_directory("static", "paid.html")
 
 
+@app.get("/privacy")
+def privacy_page():
+    return send_from_directory("static", "privacy.html")
+
+
+@app.get("/terms")
+def terms_page():
+    return send_from_directory("static", "terms.html")
+
+
+@app.get("/refunds")
+def refunds_page():
+    return send_from_directory("static", "refunds.html")
+
+
 @app.get("/api/config")
 def api_config():
     c = cfg()

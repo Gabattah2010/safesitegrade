@@ -121,5 +121,6 @@ $('#f').addEventListener('submit',async e=>{
 const m=location.pathname.match(/^\/report\/([\w-]+)$/);
 if(m){fetch('/api/report/'+m[1]).then(r=>r.ok?r.json():Promise.reject()).then(render).catch(()=>{history.replaceState(null,'','/')});}
 </script>
+<p class="small" style="margin-top:28px;text-align:center"><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/refunds">Refunds</a> &middot; <a href="mailto:oforiattah2010@gmail.com">Contact</a></p>
 </body>
 </html>
