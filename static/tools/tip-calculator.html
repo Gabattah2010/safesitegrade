@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip &amp; Bill Splitter | SafeSiteGrade Free Tools</title><meta name="description" content="Work out the tip and what each person pays."><link rel="canonical" href="https://safesitegrade.com/tools/tip-calculator"><style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#e3e7ee;--bg:#f6f8fb;--brand:#0f6b5c;--brand2:#0b4f44}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}header{background:var(--ink);padding:14px 0}header a{color:#fff;text-decoration:none;font-weight:700;margin-right:16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:34px 0 8px}.sub{color:var(--muted);font-size:18px;margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #c7cedb;border-radius:10px;font-family:inherit}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:12px}
+button:hover,.btn:hover{background:var(--brand2)}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:14px}.promo{background:#f1f7f5;border-left:4px solid var(--brand)}
+.serp{font-family:arial,sans-serif}.serp .u{color:#202124;font-size:14px}.serp .t{color:#1a0dab;font-size:20px;margin:2px 0}.serp .d{color:#4d5156;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{padding:26px 0 50px;color:var(--muted);font-size:13px}.tools a{display:block;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.tools a b{color:var(--brand)}@media print{header,.noprint,footer{display:none}}
+</style></head><body>
+<header><div class="wrap"><a href="/">SafeSiteGrade</a><a href="/tools">Free tools</a></div></header><main class="wrap"><h1>Tip &amp; Bill Splitter</h1><p class="sub">Work out the tip and what each person pays.</p>
+<div class="card"><div class="row"><div><label>Bill ($)</label><input type="number" id="b" value="85"></div><div><label>Tip (%)</label><input type="number" id="t" value="18"></div><div><label>People</label><input type="number" id="p" value="3"></div></div></div><div class="card"><div class="muted">Tip</div><div class="big" id="r1"></div><div class="muted">Total</div><div class="big" id="r2"></div><div class="muted">Each person pays</div><div class="big" id="r3"></div></div><div class="card promo"><b>Going out of town?</b><br><a href="https://gotriplebundle.com" target="_blank" rel="noopener">Fly. Stay. Drive. at TripleBundle</a></div><p class="muted">Everything runs in your browser. Nothing you type or upload is sent to us.</p></main>
+<footer><div class="wrap">SafeSiteGrade &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></div></footer><script>const g=i=>+document.getElementById(i).value||0;const o=(i,t)=>document.getElementById(i).textContent=t;function up(){const tip=g('b')*g('t')/100,tot=g('b')+tip;o('r1','$'+tip.toFixed(2));o('r2','$'+tot.toFixed(2));o('r3','$'+(tot/Math.max(g('p'),1)).toFixed(2))}
+['b','t','p'].forEach(i=>document.getElementById(i).addEventListener('input',up));up();</script></body></html>
