@@ -28,7 +28,8 @@ TOOLS = {"google-title-preview", "image-resizer", "reseller-profit-calculator", 
          "percentage-calculator", "tip-calculator", "loan-payment-calculator", "hourly-to-salary-calculator",
          "days-between-dates", "word-counter", "password-generator", "text-case-converter",
          "mulch-calculator", "concrete-calculator", "flooring-calculator", "fence-calculator",
-         "job-quote-calculator", "markup-margin-calculator", "sales-tax-calculator", "unit-price-comparison"}
+         "job-quote-calculator", "markup-margin-calculator", "sales-tax-calculator", "unit-price-comparison",
+         "3d-print-cost-calculator", "import-landed-cost-calculator", "shipping-dimensional-weight-calculator", "product-profit-calculator"}
 FREE_SHOWN = 3
 RATE = defaultdict(list)  # ip -> timestamps
 RATE_LIMIT = 8  # scans per hour per visitor
