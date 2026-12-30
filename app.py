@@ -23,6 +23,7 @@ import scanner
 
 app = Flask(__name__, static_folder="static")
 DB = os.environ.get("DB_PATH", "sitecheck.db")
+TOOLS = {"google-title-preview", "image-resizer", "reseller-profit-calculator", "invoice-maker"}
 FREE_SHOWN = 3
 RATE = defaultdict(list)  # ip -> timestamps
 RATE_LIMIT = 8  # scans per hour per visitor
@@ -87,10 +88,22 @@ def robots_txt():
 
 @app.get("/sitemap.xml")
 def sitemap_xml():
-    urls = ["/", "/privacy", "/terms", "/refunds"]
+    urls = ["/", "/tools"] + ["/tools/" + t for t in sorted(TOOLS)] + ["/privacy", "/terms", "/refunds"]
     items = "".join(f"<url><loc>https://safesitegrade.com{u}</loc></url>" for u in urls)
     xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + items + "</urlset>"
     return xml, 200, {"Content-Type": "application/xml"}
+
+
+@app.get("/tools")
+def tools_index():
+    return send_from_directory("static/tools", "_index.html")
+
+
+@app.get("/tools/<slug>")
+def tool_page(slug):
+    if slug not in TOOLS:
+        abort(404)
+    return send_from_directory("static/tools", slug + ".html")
 
 
 @app.get("/privacy")

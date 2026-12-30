@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Resizer &amp; Compressor | SafeSiteGrade Free Tools</title><meta name="description" content="Make photos smaller so your website loads faster. Pick a width, choose quality, download."><link rel="canonical" href="https://safesitegrade.com/tools/image-resizer"><style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#e3e7ee;--bg:#f6f8fb;--brand:#0f6b5c;--brand2:#0b4f44}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}header{background:var(--ink);padding:14px 0}header a{color:#fff;text-decoration:none;font-weight:700;margin-right:16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:34px 0 8px}.sub{color:var(--muted);font-size:18px;margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #c7cedb;border-radius:10px;font-family:inherit}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:12px}
+button:hover,.btn:hover{background:var(--brand2)}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:14px}.promo{background:#f1f7f5;border-left:4px solid var(--brand)}
+.serp{font-family:arial,sans-serif}.serp .u{color:#202124;font-size:14px}.serp .t{color:#1a0dab;font-size:20px;margin:2px 0}.serp .d{color:#4d5156;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{padding:26px 0 50px;color:var(--muted);font-size:13px}.tools a{display:block;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.tools a b{color:var(--brand)}@media print{header,.noprint,footer{display:none}}
+</style></head><body>
+<header><div class="wrap"><a href="/">SafeSiteGrade</a><a href="/tools">Free tools</a></div></header><main class="wrap"><h1>Free Image Resizer &amp; Compressor</h1><p class="sub">Make photos smaller so your website loads faster. Pick a width, choose quality, download.</p>
+<div class="card"><label>Choose a photo</label><input type="file" id="f" accept="image/*">
+<div class="row"><div><label>Max width (pixels)</label><input type="number" id="w" value="1200"></div><div><label>Quality (10 to 100)</label><input type="number" id="q" value="80"></div></div>
+<button onclick="go()">Make it smaller</button></div><div class="card" id="o" style="display:none"><div id="info"></div><img id="p" style="max-width:100%;margin-top:10px"><br><a class="btn" id="dl" download="smaller.jpg">Download</a></div><div class="card promo"><b>Selling things online?</b><br><a href="https://snapagain.net" target="_blank" rel="noopener">Snap it. Price it. Sell it. Free AI price check at SnapAgain</a></div><p class="muted">Everything runs in your browser. Nothing you type or upload is sent to us.</p></main>
+<footer><div class="wrap">SafeSiteGrade &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></div></footer><script>function go(){const f=document.getElementById('f').files[0];if(!f){alert('Choose a photo first');return}
+const img=new Image();img.onload=()=>{let w=Math.min(+document.getElementById('w').value||1200,img.width),h=Math.round(img.height*w/img.width);
+const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+c.toBlob(b=>{const u=URL.createObjectURL(b);document.getElementById('p').src=u;const a=document.getElementById('dl');a.href=u;
+document.getElementById('info').textContent='Before: '+Math.round(f.size/1024)+' KB. After: '+Math.round(b.size/1024)+' KB ('+w+'x'+h+').';
+document.getElementById('o').style.display='block'},'image/jpeg',(+document.getElementById('q').value||80)/100)};img.src=URL.createObjectURL(f)}</script></body></html>

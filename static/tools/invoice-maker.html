@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Maker | SafeSiteGrade Free Tools</title><meta name="description" content="Fill it in, press Print, and save as PDF. No account needed."><link rel="canonical" href="https://safesitegrade.com/tools/invoice-maker"><style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#e3e7ee;--bg:#f6f8fb;--brand:#0f6b5c;--brand2:#0b4f44}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}header{background:var(--ink);padding:14px 0}header a{color:#fff;text-decoration:none;font-weight:700;margin-right:16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:34px 0 8px}.sub{color:var(--muted);font-size:18px;margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #c7cedb;border-radius:10px;font-family:inherit}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:12px}
+button:hover,.btn:hover{background:var(--brand2)}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:14px}.promo{background:#f1f7f5;border-left:4px solid var(--brand)}
+.serp{font-family:arial,sans-serif}.serp .u{color:#202124;font-size:14px}.serp .t{color:#1a0dab;font-size:20px;margin:2px 0}.serp .d{color:#4d5156;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{padding:26px 0 50px;color:var(--muted);font-size:13px}.tools a{display:block;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.tools a b{color:var(--brand)}@media print{header,.noprint,footer{display:none}}
+</style></head><body>
+<header><div class="wrap"><a href="/">SafeSiteGrade</a><a href="/tools">Free tools</a></div></header><main class="wrap"><h1>Free Invoice Maker</h1><p class="sub">Fill it in, press Print, and save as PDF. No account needed.</p>
+<div class="card noprint"><div class="row"><div><label>Your business</label><input id="b" value="Your Business"></div><div><label>Bill to</label><input id="to" value="Customer name"></div>
+<div><label>Invoice #</label><input id="n" value="1001"></div><div><label>Date</label><input type="date" id="dt"></div></div>
+<label>Items (one per line: description, quantity, price)</label><textarea id="it" rows="4">Lawn cleanup, 1, 120
+Mulch, 4, 35</textarea><button onclick="window.print()">Print / save as PDF</button></div>
+<div class="card" id="inv"></div><div class="card promo"><b>Need forms, not just invoices?</b><br><a href="https://getformora.com" target="_blank" rel="noopener">Build a form in minutes with Formora</a></div><p class="muted">Everything runs in your browser. Nothing you type or upload is sent to us.</p></main>
+<footer><div class="wrap">SafeSiteGrade &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></div></footer><script>const $=i=>document.getElementById(i);$('dt').valueAsDate=new Date();function up(){let rows='',t=0;
+$('it').value.split('\n').forEach(l=>{const p=l.split(',');if(p.length<3)return;const q=+p[p.length-2]||0,pr=+p[p.length-1]||0,d=p.slice(0,-2).join(',');t+=q*pr;rows+='<tr><td>'+d.replace(/</g,'&lt;')+'</td><td>'+q+'</td><td>$'+pr.toFixed(2)+'</td><td>$'+(q*pr).toFixed(2)+'</td></tr>'});
+const e=s=>s.replace(/</g,'&lt;');$('inv').innerHTML='<h2>Invoice #'+e($('n').value)+'</h2><p><b>'+e($('b').value)+'</b><br>Bill to: '+e($('to').value)+'<br>Date: '+$('dt').value+'</p><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>'+rows+'</table><p class="big">Total due: $'+t.toFixed(2)+'</p>'}
+['b','to','n','dt','it'].forEach(i=>$(i).addEventListener('input',up));up();</script></body></html>
