@@ -21,15 +21,5 @@ footer{padding:26px 0 50px;color:var(--muted);font-size:13px}.tools a{display:bl
 <footer><div class="wrap">SafeSiteGrade &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></div></footer><script>const $=i=>document.getElementById(i);function up(){const b=$('b').value||'our business',c=$('c').value||'there',l=$('l').value.trim(),s=$('s').value;const lk=l?l:'[your review link]';let t;
 if(s=='1')t='Hi '+c+'! This is '+b+'. Thank you again for choosing us. If you were happy with the work, would you take a minute to leave us a quick review? It helps small businesses like ours more than you know. '+lk+' Thank you!';
 else if(s=='2')t='Hi '+c+', thanks for choosing '+b+'. Could you leave us a quick review? '+lk;
-else t='Subject: Thank you from '+b+'
-
-Hi '+c+',
-
-Thank you for choosing '+b+'. We really appreciate your business.
-
-If you have a minute, a short review would help other neighbors find us:
-'+lk+'
-
-Thank you,
-'+b;
+else t='Subject: Thank you from '+b+'\n\nHi '+c+',\n\nThank you for choosing '+b+'. We really appreciate your business.\n\nIf you have a minute, a short review would help other neighbors find us:\n'+lk+'\n\nThank you,\n'+b;
 $('o').value=t}['b','c','l','s'].forEach(i=>$(i).addEventListener('input',up));up();</script></body></html>
