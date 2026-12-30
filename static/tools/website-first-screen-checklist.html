@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website First-Screen Checklist | SafeSiteGrade Free Tools</title><meta name="description" content="Visitors decide in seconds. Check whether the top of your website gives them a reason to stay."><link rel="canonical" href="https://safesitegrade.com/tools/website-first-screen-checklist"><style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#e3e7ee;--bg:#f6f8fb;--brand:#0f6b5c;--brand2:#0b4f44}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}header{background:var(--ink);padding:14px 0}header a{color:#fff;text-decoration:none;font-weight:700;margin-right:16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:34px 0 8px}.sub{color:var(--muted);font-size:18px;margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #c7cedb;border-radius:10px;font-family:inherit}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:12px}
+button:hover,.btn:hover{background:var(--brand2)}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:14px}.promo{background:#f1f7f5;border-left:4px solid var(--brand)}
+.serp{font-family:arial,sans-serif}.serp .u{color:#202124;font-size:14px}.serp .t{color:#1a0dab;font-size:20px;margin:2px 0}.serp .d{color:#4d5156;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{padding:26px 0 50px;color:var(--muted);font-size:13px}.tools a{display:block;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.tools a b{color:var(--brand)}@media print{header,.noprint,footer{display:none}}
+</style></head><body>
+<header><div class="wrap"><a href="/">SafeSiteGrade</a><a href="/tools">Free tools</a></div></header><main class="wrap"><h1>Website First-Screen Checklist</h1><p class="sub">Visitors decide in seconds. Check whether the top of your website gives them a reason to stay.</p>
+<div class="card" id="box"></div><div class="card"><div class="muted">Your score</div><div class="big" id="sc"></div><div class="muted" id="msg"></div></div><div class="card promo"><b>Want to see how your site actually scores?</b><br><a href="/" target="_blank" rel="noopener">Run the free website health checkup</a></div><p class="muted">Everything runs in your browser. Nothing you type or upload is sent to us.</p></main>
+<footer><div class="wrap">SafeSiteGrade &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></div></footer><script>const items="Your business name and what you do are clear in the first line|Your city or service area is visible without scrolling|Your phone number is at the top and tap-to-call works on a phone|There is one clear button, like Call now or Get a quote|Reviews or a trust sign (years in business, licensed, insured) show near the top|The text is easy to read on a phone, with no tiny or low-contrast words|The page loads in a few seconds on mobile|There is a simple form or a way to contact you on every page".split("|");const $=i=>document.getElementById(i);
+$('box').innerHTML=items.map((t,i)=>'<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" style="width:auto;margin-top:5px" id="c'+i+'"> <span>'+t+'</span></label>').join('');
+function up(){let n=0;items.forEach((t,i)=>{if($('c'+i).checked)n++});$('sc').textContent=n+' of '+items.length;$('msg').textContent=n==items.length?'Great. Keep it up to date.':'Tackle the unchecked items first, one at a time.'}
+items.forEach((t,i)=>$('c'+i).addEventListener('change',up));up();</script></body></html>
