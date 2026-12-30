@@ -23,7 +23,8 @@ import scanner
 
 app = Flask(__name__, static_folder="static")
 DB = os.environ.get("DB_PATH", "sitecheck.db")
-TOOLS = {"google-title-preview", "image-resizer", "reseller-profit-calculator", "invoice-maker"}
+TOOLS = {"google-title-preview", "image-resizer", "reseller-profit-calculator", "invoice-maker",
+         "paint-calculator", "bingo-card-maker", "trip-budget-splitter", "social-post-length-checker"}
 FREE_SHOWN = 3
 RATE = defaultdict(list)  # ip -> timestamps
 RATE_LIMIT = 8  # scans per hour per visitor

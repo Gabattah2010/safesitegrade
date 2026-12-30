@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Bingo Card Maker | SafeSiteGrade Free Tools</title><meta name="description" content="Type your own words, get printable bingo cards. Great for parties, classrooms and holidays."><link rel="canonical" href="https://safesitegrade.com/tools/bingo-card-maker"><style>
+:root{--ink:#14213d;--muted:#5b6475;--line:#e3e7ee;--bg:#f6f8fb;--brand:#0f6b5c;--brand2:#0b4f44}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}header{background:var(--ink);padding:14px 0}header a{color:#fff;text-decoration:none;font-weight:700;margin-right:16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:34px 0 8px}.sub{color:var(--muted);font-size:18px;margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #c7cedb;border-radius:10px;font-family:inherit}
+button,.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:12px}
+button:hover,.btn:hover{background:var(--brand2)}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:14px}.promo{background:#f1f7f5;border-left:4px solid var(--brand)}
+.serp{font-family:arial,sans-serif}.serp .u{color:#202124;font-size:14px}.serp .t{color:#1a0dab;font-size:20px;margin:2px 0}.serp .d{color:#4d5156;font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+footer{padding:26px 0 50px;color:var(--muted);font-size:13px}.tools a{display:block;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.tools a b{color:var(--brand)}@media print{header,.noprint,footer{display:none}}
+</style></head><body>
+<header><div class="wrap"><a href="/">SafeSiteGrade</a><a href="/tools">Free tools</a></div></header><main class="wrap"><h1>Free Bingo Card Maker</h1><p class="sub">Type your own words, get printable bingo cards. Great for parties, classrooms and holidays.</p>
+<div class="card noprint"><label>Your words or phrases (one per line, at least 24)</label><textarea id="wd" rows="8">Balloon
+Cake
+Gift
+Music
+Dance
+Candle
+Card
+Hat
+Game
+Prize
+Photo
+Song
+Friends
+Family
+Cupcake
+Banner
+Confetti
+Party
+Smile
+Laugh
+Surprise
+Wish
+Ribbon
+Treat
+Pizza
+Juice</textarea><div class="row"><div><label>How many cards</label><input type="number" id="n" value="4"></div><div><label>Title</label><input id="ti" value="Party Bingo"></div></div>
+<button onclick="mk()">Make cards</button> <button onclick="window.print()">Print</button><div class="muted" id="er"></div></div><div id="out"></div><div class="card promo"><b>Want ready-made printable party games?</b><br><a href="https://papersparksstudio.com" target="_blank" rel="noopener">See the printables at Paper Sparks Studio</a></div><p class="muted">Everything runs in your browser. Nothing you type or upload is sent to us.</p></main>
+<footer><div class="wrap">SafeSiteGrade &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></div></footer><script>function sh(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function mk(){const w=document.getElementById('wd').value.split('\n').map(x=>x.trim()).filter(Boolean);const er=document.getElementById('er');
+if(w.length<24){er.textContent='Please add at least 24 words (you have '+w.length+').';return}er.textContent='';let h='';const n=Math.min(+document.getElementById('n').value||1,20);
+const t=document.getElementById('ti').value.replace(/</g,'&lt;');
+for(let k=0;k<n;k++){const p=sh(w.slice()).slice(0,24);p.splice(12,0,'FREE');h+='<div class="card" style="page-break-inside:avoid"><h2 style="text-align:center;margin:0 0 8px">'+t+'</h2><table style="table-layout:fixed;text-align:center">';
+for(let r=0;r<5;r++){h+='<tr>';for(let c=0;c<5;c++)h+='<td style="border:1px solid #999;height:70px;text-align:center;font-weight:600">'+p[r*5+c].replace(/</g,'&lt;')+'</td>';h+='</tr>'}h+='</table></div>'}
+document.getElementById('out').innerHTML=h}mk();</script></body></html>
